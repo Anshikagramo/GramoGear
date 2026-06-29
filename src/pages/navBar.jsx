@@ -1,7 +1,9 @@
 import React from 'react'
 import { useState, useEffect } from 'react';
+import { Link } from "react-router-dom";
 import { RxHamburgerMenu } from "react-icons/rx";
 import { IoClose } from "react-icons/io5";
+import { FiUser } from "react-icons/fi";
 
 
 const NavBar = () => {
@@ -9,6 +11,8 @@ const NavBar = () => {
   const [scrolled, setScrolled] = useState(false);
 
   const [menuOpen, setMenuOpen] = useState(false);
+
+  const [profileOpen, setProfileOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -57,6 +61,7 @@ const NavBar = () => {
 
           </a>
 
+        
           <div className="hidden lg:flex items-center gap-1">
             {[
               "Home",
@@ -80,6 +85,39 @@ const NavBar = () => {
             ))}
           </div>
 
+        <div className="hidden lg:flex items-center relative">
+ <button
+  onClick={() => setProfileOpen(!profileOpen)}
+  className={`flex flex-col items-center mt-1 group transition-all duration-300 hover:scale-105 ${
+    scrolled
+      ? "text-black hover:text-[#ed213a]"
+      : "text-white hover:text-white"
+  }`}
+>
+  <FiUser size={22} />
+  <span className="text-sm font-medium">Profile</span>
+</button>
+
+  {profileOpen && (
+    <div className="absolute top-12 right-0 w-40 bg-white rounded-lg shadow-lg border overflow-hidden">
+      <Link
+        to="/register"
+        className="block px-4 py-3 hover:text-[#ed213a] hover:bg-[#f8a5ae]/50"
+        onClick={() => setProfileOpen(false)}
+      >
+        Register
+      </Link>
+
+      <Link
+        to="/login"
+        className="block px-4 py-3 hover:text-[#ed213a] hover:bg-[#f8a5ae]/50"
+        onClick={() => setProfileOpen(false)}
+      >
+        Login
+      </Link>
+    </div>
+  )}
+         </div>
 
           <div
   className={`fixed top-16 left-0 w-full bg-white z-40 transition-all duration-500 ${
@@ -106,6 +144,16 @@ const NavBar = () => {
         {item}
       </a>
     ))}
+
+    <Link
+      to="/register"
+      onClick={() => setMenuOpen(false)}
+      className="flex items-center gap-3 w-full rounded-md p-3 text-black hover:text-[#ed213a] hover:bg-[#f8a5ae]/50 transition-colors"
+    >
+      <FiUser size={22} />
+      <span className="text-xl font-medium">Profile</span>
+    </Link>
+
   </div>
 </div>
 
