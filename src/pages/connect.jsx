@@ -12,19 +12,19 @@ const Connect = () => {
     id: 1,
     icon: "🏬",
     title: "Boutique",
-    investment: "15–25"
+    investment: "15"
   },
   {
     id: 2,
     icon: "🏪",
     title: "Express",
-    investment: "8–15"
+    investment: "8"
   },
   {
     id: 3,
     icon: "🛍️",
     title: "Kiosk",
-    investment: "3–8"
+    investment: "3"
   }
 ];
 
@@ -112,7 +112,7 @@ const contactData = [
            </h1>
 
             <p className='text-[#ed213a] text-xs font-bold'>
-              ₹{franchise.investment}L
+              ₹{franchise.investment}L+
            </p>
       </div>
     )
@@ -238,9 +238,9 @@ const contactData = [
                >
 
                <option value="">Select your interest...</option>
-               <option value="franchise_boutique">🏬 Franchise — Boutique (₹15–25L)</option>
-               <option value="franchise_express">🏪 Franchise — Express (₹8–15L)</option>
-               <option value="franchise_kiosk">🛍️ Franchise — Kiosk (₹3–8L)</option>
+               <option value="franchise_boutique">🏬 Franchise — Boutique (₹15L+)</option>
+               <option value="franchise_express">🏪 Franchise — Express (₹8L+)</option>
+               <option value="franchise_kiosk">🛍️ Franchise — Kiosk (₹3L+)</option>
                <option value="collection_procurement">📦 Collection Procurement / Bulk Orders</option>
                <option value="general">💬 General Inquiry</option>
                </select>
@@ -304,7 +304,7 @@ const contactData = [
                 {item.icon}
                 </span>
                 </div>
-    )}
+              )}
 
     <div>
       <h1 className="font-semibold text-black text-sm">
@@ -361,7 +361,7 @@ const contactData = [
     </div>
     </div>
   </div>
-  </div>
+      </div>
 
     </div>
   </SectionWrapper>
