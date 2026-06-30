@@ -26,6 +26,7 @@ const Home = () => {
       <Leadership />
       <Connect />
       <Footer />
+      <Footer />
     </>
   );
 };
