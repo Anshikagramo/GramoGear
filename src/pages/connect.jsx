@@ -83,9 +83,9 @@ const contactData = [
   return (
     <div id="contact" className='py-20 sm:py-28 bg-white relative overflow-hidden'>
 
-    <div class="absolute top-20 right-20 w-64 h-64 bg-[#ed213a]/5 rounded-full"></div>
+    <div className="absolute top-20 right-20 w-64 h-64 bg-[#ed213a]/5 rounded-full"></div>
 
-    <div class="absolute bottom-20 left-10 w-48 h-48 bg-[#ffcc70]/10 rounded-full"></div>
+    <div className="absolute bottom-20 left-10 w-48 h-48 bg-[#ffcc70]/10 rounded-full"></div>
 
     <SectionWrapper id="connect" sectionPara={"CONNECT WITH US"} sectionHeading1={"Let's"} sectionHeading2={"Talk"}> 
     <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10 relative'>

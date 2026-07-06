@@ -1,18 +1,40 @@
-import { useState } from "react";
+import { useState, useContext } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import axios from "axios";
+import { API_URL } from "../constant/api";
+import { UserContext } from "../context/user.context";
 
 export default function Login() {
   const navigate = useNavigate();
+  const { setUser } = useContext(UserContext);
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    alert("Login Successful");
+    try {
+      const res = await axios.post(API_URL.LOGIN, {
+        email,
+        password,
+      });
 
-    navigate("/");
+      // Save data
+      localStorage.setItem("token", res.data.token);
+      localStorage.setItem("user", JSON.stringify(res.data.user));
+      localStorage.setItem("role", res.data.user.role);
+
+      // Update Context
+      setUser(res.data.user);
+
+      alert("Login Successful");
+
+      navigate("/");
+    } catch (err) {
+      console.error(err);
+      alert("Invalid credentials");
+    }
   };
 
   return (
