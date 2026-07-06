@@ -13,6 +13,7 @@ import Register from "./pages/registration";
 import Login from "./pages/login";
 import Logout from "./pages/logout";
 import ComingSoon from "./pages/comingSoon";
+import ForgotPassword from "./pages/forgotPassword";
 
 const Home = () => {
   return (
@@ -26,7 +27,6 @@ const Home = () => {
       <Leadership />
       <Connect />
       <Footer />
-      <Footer />
     </>
   );
 };
@@ -34,11 +34,12 @@ const Home = () => {
 const App = () => {
   return (
     <Routes>
-      <Route path="/" element={<ComingSoon />} />
-      <Route path="/home" element={<Home />} />
+      <Route path="/" element={<Home />} />
+      <Route path="/coming-soon" element={<ComingSoon />} />
       <Route path="/register" element={<Register />} />
       <Route path="/login" element={<Login />} />
       <Route path="/logout" element={<Logout />} />
+      <Route path="/forgot-password" element={<ForgotPassword />} />
     </Routes>
   );
 };

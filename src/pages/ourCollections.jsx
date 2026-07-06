@@ -68,7 +68,7 @@ const OurCollections = () => {
                 From traditional ethnic wear to contemporary formal fashion — explore the world of GramoGear.
             </p>
 
-            <div class="w-24 h-1 bg-gradient-to-r from-[#ed213a] to-[#93291E] mx-auto rounded-full mt-6"></div>
+            <div className="w-24 h-1 bg-gradient-to-r from-[#ed213a] to-[#93291E] mx-auto rounded-full mt-6"></div>
 
         </div>
 

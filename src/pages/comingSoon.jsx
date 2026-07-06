@@ -1,9 +1,51 @@
 import React from "react";
-import { ShoppingBag, Shirt, Sparkles, Star,MessageCircle } from "lucide-react";
+import { useState } from "react";
+import {
+  ShoppingBag,
+  Shirt,
+  Sparkles,
+  Star,
+  Crown,
+  BadgeCheck,
+  Gift,
+  Users,
+  ArrowRight,
+} from "lucide-react";
 import { FaWhatsapp, FaInstagram } from "react-icons/fa";
 import Logo from "/images/logo.png";
 
 const ComingSoon = () => {
+
+  const [showModal, setShowModal] = useState(false);
+
+  const [formData, setFormData] = useState({
+  fullName: "",
+  email: "",
+  phone: "",
+  city: "",
+  role: "",
+  instagram: "",
+});
+
+ const handleSubmit = (e) => {
+  e.preventDefault();
+
+  console.log(formData);
+
+  alert("Thank you for joining the Founding Member Movement!");
+
+  setFormData({
+    fullName: "",
+    email: "",
+    phone: "",
+    city: "",
+    role: "Customer",
+    instagram: "",
+  });
+
+  setShowModal(false);
+};
+
   return (
     <div
   className="
@@ -210,6 +252,138 @@ to-[#1B4332]
             </span>
           </p>
 
+          {/* ================= Founding Member Campaign ================= */}
+<div className="mt-12 rounded-3xl border border-white/20 bg-white/5 backdrop-blur-lg p-6 sm:p-8">
+
+  {/* Campaign Badge */}
+  <div className="flex justify-center">
+    <div className="inline-flex items-center gap-2 rounded-full bg-[#FBBF24]/20 border border-[#FBBF24]/40 px-5 py-2 text-[#FDE68A] text-sm font-semibold">
+      <Sparkles className="w-4 h-4" />
+      Limited Time Campaign • July 1 – July 30
+    </div>
+  </div>
+
+  {/* Heading */}
+  <h3 className="mt-6 text-center text-3xl sm:text-4xl font-bold text-white">
+    Join Our
+    <span className="text-[#FBBF24]"> Founding Member </span>
+    Movement
+  </h3>
+
+  <p className="mt-3 text-center text-[#D1FAE5] text-lg">
+    Be Part of Something Revolutionary
+  </p>
+
+  <p className="text-center text-white font-semibold mt-2">
+    🎯 10,000 Founding Members Needed
+  </p>
+
+  {/* Benefits */}
+  <div className="grid md:grid-cols-3 gap-5 mt-10">
+
+    <div className="rounded-2xl bg-white/10 border border-white/20 p-6 text-center hover:bg-white/15 transition">
+      <Crown className="mx-auto w-10 h-10 text-[#FBBF24]" />
+      <h4 className="mt-4 text-xl font-bold text-white">
+        Lifetime Founding Member
+      </h4>
+      <p className="mt-2 text-white/70">
+        Status Badge & Exclusive Recognition
+      </p>
+    </div>
+
+    <div className="rounded-2xl bg-white/10 border border-white/20 p-6 text-center hover:bg-white/15 transition">
+      <BadgeCheck className="mx-auto w-10 h-10 text-[#34D399]" />
+      <h4 className="mt-4 text-xl font-bold text-white">
+        Early Access
+      </h4>
+      <p className="mt-2 text-white/70">
+        Get Our Debut Collection First
+      </p>
+    </div>
+
+    <div className="rounded-2xl bg-white/10 border border-white/20 p-6 text-center hover:bg-white/15 transition">
+      <Gift className="mx-auto w-10 h-10 text-pink-400" />
+      <h4 className="mt-4 text-xl font-bold text-white">
+        Exclusive Discounts
+      </h4>
+      <p className="mt-2 text-white/70">
+        Launch Day Benefits + Future Perks
+      </p>
+    </div>
+
+  </div>
+
+  {/* Journey */}
+  <div className="mt-12">
+
+    <h3 className="text-center text-2xl font-bold text-white">
+      How to Be Part of the Journey
+    </h3>
+
+    <div className="grid md:grid-cols-3 gap-6 mt-8">
+
+      <div className="text-center rounded-2xl bg-white/10 border border-white/20 p-6">
+        <div className="w-12 h-12 rounded-full bg-[#15803D] mx-auto flex items-center justify-center text-white font-bold text-xl">
+          1
+        </div>
+
+        <h4 className="mt-4 font-bold text-[#6EE7B7]">
+          FOLLOW & DISCOVER
+        </h4>
+
+        <p className="mt-3 text-white/70">
+  Follow{" "}
+  <a
+    href="https://www.instagram.com/gramogear_fashion/"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-white font-semibold hover:text-[#6EE7B7] underline transition-colors"
+  >
+    @gramogear_fashion
+  </a>{" "}
+  for the big drop.
+</p>
+      </div>
+
+      <div className="text-center rounded-2xl bg-white/10 border border-white/20 p-6">
+        <div className="w-12 h-12 rounded-full bg-[#15803D] mx-auto flex items-center justify-center text-white font-bold text-xl">
+          2
+        </div>
+
+        <h4 className="mt-4 font-bold text-[#6EE7B7]">
+          SHARE & SPREAD THE WORD
+        </h4>
+
+        <p className="mt-3 text-white/70">
+          Share this to your story & tag us.
+          Let's build this army together!
+        </p>
+      </div>
+
+      <div className="text-center rounded-2xl bg-white/10 border border-white/20 p-6">
+        <div className="w-12 h-12 rounded-full bg-[#15803D] mx-auto flex items-center justify-center text-white font-bold text-xl">
+          3
+        </div>
+
+        <h4 className="mt-4 font-bold text-[#6EE7B7]">
+          REGISTER ON JULY 1
+        </h4>
+
+        <p className="mt-3 text-white/70">
+          Click
+          <span className="text-white font-semibold">
+            {" "}register
+          </span>
+          {" "}and complete the registration form to receive your
+          Founding Member Badge.
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
           {/* Divider */}
           <div className="flex justify-center my-8 sm:my-10">
             <div className="flex items-center gap-3 sm:gap-4">
@@ -223,27 +397,22 @@ to-[#1B4332]
 
           {/* CTA */}
           <div className="flex justify-center">
-            <button
-              className="
-              bg-[#15803D]
-              hover:bg-[#166534]
-              hover:shadow-[#22C55E]/30
-              text-white
-              font-semibold
-              rounded-full
-              transition-all
-              duration-300
-              hover:scale-105
-              hover:shadow-xl
-
-              px-7 py-3
-              sm:px-10 sm:py-4
-
-              text-sm
-              sm:text-base"
-            >
-              Explore Soon →
-            </button>
+           
+           <button
+  onClick={() => setShowModal(true)}
+  className="
+    bg-[#15803D]
+    hover:bg-[#166534]
+    text-white
+    rounded-full
+    px-8
+    py-4
+    font-semibold
+    transition
+  "
+>
+  Register for founding member →
+</button>
           </div>
 
      {/* Follow Us */}
@@ -293,6 +462,118 @@ to-[#1B4332]
           </p>
         </div>
       </div>
+      {showModal && (
+  <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex justify-center items-center z-50 p-4 overflow-y-auto">
+
+    <div className="bg-[#103C2E] rounded-3xl border border-white/20 w-full max-w-lg max-h-[90vh] overflow-y-auto p-8 relative">
+
+      <button
+        onClick={() => setShowModal(false)}
+        className="absolute right-5 top-5 text-white text-2xl"
+      >
+        ×
+      </button>
+
+      <h2 className="text-3xl font-bold text-center text-white">
+        Become a Founding Member
+      </h2>
+
+      <p className="text-center text-white/70 mt-2 mb-6">
+        Join the founder list
+      </p>
+
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <input
+        required
+        type="text"
+        name="fullName"
+        value={formData.fullName}
+        onChange={(e) =>
+        setFormData({ ...formData, fullName: e.target.value })
+      }
+      placeholder="Full Name"
+      className="w-full rounded-xl bg-white/10 p-3 text-white outline-none"
+      />
+
+        <input
+  required
+  type="email"
+  name="email"
+  value={formData.email}
+  onChange={(e) =>
+    setFormData({ ...formData, email: e.target.value })
+  }
+  placeholder="Email"
+  className="w-full rounded-xl bg-white/10 p-3 text-white outline-none"
+/>
+
+        <input
+  required
+  type="tel"
+  name="phone"
+  value={formData.phone}
+  onChange={(e) =>
+    setFormData({ ...formData, phone: e.target.value })
+  }
+  placeholder="Phone Number"
+  className="w-full rounded-xl bg-white/10 p-3 text-white outline-none"
+/>
+
+        <input
+  required
+  type="text"
+  name="city"
+  value={formData.city}
+  onChange={(e) =>
+    setFormData({ ...formData, city: e.target.value })
+  }
+  placeholder="City"
+  className="w-full rounded-xl bg-white/10 p-3 text-white outline-none"
+/>
+ <select
+  name="role"
+  value={formData.role}
+  onChange={(e) =>
+    setFormData({ ...formData, role: e.target.value })
+  }
+  className="w-full rounded-xl bg-white/10 p-3 text-white outline-none"
+>
+  <option value="" className="text-black">Select user type</option>
+  <option value="Customer" className="text-black">
+    Customer
+  </option>
+  <option value="Retailer" className="text-black">
+    Retailer
+  </option>
+  <option value="Wholesaler" className="text-black">
+    Wholesaler
+  </option>
+</select>
+
+  <input
+  type="text"
+  name="instagram"
+  value={formData.instagram}
+  onChange={(e) =>
+    setFormData({ ...formData, instagram: e.target.value })
+  }
+  placeholder="Instagram Username (Optional)"
+  className="w-full rounded-xl bg-white/10 p-3 text-white outline-none"
+/>
+
+        <button
+          type="submit"
+          className="w-full bg-[#22C55E] hover:bg-[#16A34A] rounded-xl py-3 text-white font-bold"
+        >
+          Submit founder request
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+)}
     </div>
   );
 };

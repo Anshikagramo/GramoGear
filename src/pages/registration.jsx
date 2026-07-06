@@ -1,17 +1,20 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import axios from "axios";
+import { API_URL } from "../constant/api";
 
 export default function Register() {
   const navigate = useNavigate();
 
-  const [form, setForm] = useState({
-    firstname: "",
-    lastname: "",
-    email: "",
-    password: "",
-    address: "",
-    role: "customer",
-  });
+ const [form, setForm] = useState({
+  firstname: "",
+  lastname: "",
+  email: "",
+  password: "",
+  location: "",
+  role: "customer",
+  verificationImage: null,
+});
 
   const handleChange = (e) => {
     setForm({
@@ -20,29 +23,44 @@ export default function Register() {
     });
   };
 
-  const handleSubmit = (e) => {
+ const handleSubmit = async (e) => {
     e.preventDefault();
+    try {
+      const res = await axios.post(API_URL.REGISTER, {
+        fullname: {
+          firstname: form.firstname,
+          lastname: form.lastname,
+        },
+        email: form.email,
+        password: form.password,
+        location: form.location,
+        role: form.role,
+        verificationImage: "", 
+      });
+      if(res.status===201){
+        localStorage.setItem("token", res.data.token);
+        localStorage.setItem("role", JSON.stringify(res.data.user));
+      localStorage.setItem("role", res.data.user.role);
 
-    console.log("Registered User:", form);
-
-    alert("Registration Successful");
-
-    navigate("/");
+      navigate("/");
+      }
+    } catch(error){
+      //console.error(error)
+      console.log(error.response?.data);
+      alert("Registration failed");
+    }
   };
 
   return (
     <div className="min-h-screen w-full">
-      
-
       <div className="flex justify-center items-center bg-[#ff8e95]/15 p-6 sm:p-12">
-        
         <form
           onSubmit={handleSubmit}
           className="bg-pink-50 border border-[#ed213a]/10 rounded-2xl p-6 sm:p-8 w-full max-w-[500px]"
         >
           <div className="text-center mb-6">
             <h2 className="font-playFair font-bold text-black text-2xl mb-1">
-                Join the GramoGear Family
+              Join the GramoGear Family
             </h2>
 
             <p className="text-[#6b5e54] text-sm">
@@ -51,9 +69,7 @@ export default function Register() {
           </div>
 
           <div className="space-y-4">
-
             <div className="grid sm:grid-cols-2 gap-4">
-
               <div>
                 <label className="block font-medium text-sm text-black mb-1.5">
                   First Name <span className="text-[#e5001b]">*</span>
@@ -84,7 +100,6 @@ export default function Register() {
                   className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#ed213a] text-sm bg-white transition-all focus:ring-2 focus:ring-[#ed213a]/20 outline-none"
                 />
               </div>
-
             </div>
 
             <div>
@@ -126,8 +141,8 @@ export default function Register() {
 
               <input
                 type="text"
-                name="address"
-                value={form.address}
+                name="location"
+                value={form.location}
                 onChange={handleChange}
                 required
                 placeholder="Enter your address"
@@ -144,7 +159,6 @@ export default function Register() {
                 name="role"
                 value={form.role}
                 onChange={handleChange}
-                required
                 className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#ed213a] text-sm bg-white transition-all focus:ring-2 focus:ring-[#ed213a]/20 outline-none appearance-none"
               >
                 <option value="customer">Customer</option>
@@ -152,8 +166,28 @@ export default function Register() {
                 <option value="wholesaler">Wholesaler</option>
               </select>
             </div>
-
           </div>
+
+          {form.role !== "customer" && (
+  <div>
+    <label className="block font-medium text-sm text-black mb-1.5">
+      Verification Image <span className="text-[#e5001b]">*</span>
+    </label>
+
+    <input
+      type="file"
+      accept="image/*"
+      onChange={(e) =>
+        setForm({
+          ...form,
+          verificationImage: e.target.files[0],
+        })
+      }
+      className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white"
+      required
+    />
+  </div>
+)}
 
           <button
             type="submit"
@@ -181,8 +215,6 @@ export default function Register() {
           </button>
         </form>
       </div>
-
     </div>
   );
 }
-

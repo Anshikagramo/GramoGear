@@ -23,9 +23,9 @@ const Leadership = () => {
   return (
     <div id="team" className='bg-pink-50/50 py-20 sm:py-28 relative overflow-hidden'>
 
-    <div class="absolute top-0 right-0 w-96 h-96 bg-[#ed213a]/5 rounded-full -translate-y-1/2 translate-x-1/2 opacity-50"></div>
+    <div className="absolute top-0 right-0 w-96 h-96 bg-[#ed213a]/5 rounded-full -translate-y-1/2 translate-x-1/2 opacity-50"></div>
 
-    <div class="absolute bottom-0 left-0 w-72 h-72 bg-[#ed213a]/5 rounded-full translate-y-1/2 -translate-x-1/2 opacity-50"></div>
+    <div className="absolute bottom-0 left-0 w-72 h-72 bg-[#ed213a]/5 rounded-full translate-y-1/2 -translate-x-1/2 opacity-50"></div>
 
     <SectionWrapper id="story" sectionPara={"LEADERSHIP"} sectionHeading1={"Meet Our"} sectionHeading2={"Directors"}>
 

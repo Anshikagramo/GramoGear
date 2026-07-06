@@ -4,15 +4,31 @@ import { Link } from "react-router-dom";
 import { RxHamburgerMenu } from "react-icons/rx";
 import { IoClose } from "react-icons/io5";
 import { FiUser } from "react-icons/fi";
-
+import { useContext } from "react";
+import { useNavigate } from "react-router-dom";
+import { UserContext } from "../context/user.context";
 
 const NavBar = () => {
+
+  const navigate = useNavigate();
+  const { user, setUser } = useContext(UserContext);
 
   const [scrolled, setScrolled] = useState(false);
 
   const [menuOpen, setMenuOpen] = useState(false);
 
   const [profileOpen, setProfileOpen] = useState(false);
+
+  const handleLogout = () => {
+  localStorage.removeItem("token");
+  localStorage.removeItem("user");
+  localStorage.removeItem("role");
+
+  setUser(null);
+  setProfileOpen(false);
+
+  navigate("/");
+};
 
   useEffect(() => {
     const handleScroll = () => {
@@ -98,25 +114,59 @@ const NavBar = () => {
   <span className="text-sm font-medium">Profile</span>
 </button>
 
-  {profileOpen && (
-    <div className="absolute top-12 right-0 w-40 bg-white rounded-lg shadow-lg border overflow-hidden">
-      <Link
-        to="/register"
-        className="block px-4 py-3 hover:text-[#ed213a] hover:bg-[#f8a5ae]/50"
-        onClick={() => setProfileOpen(false)}
-      >
-        Register
-      </Link>
+{profileOpen && (
+  <div className="absolute top-12 right-0 w-44 bg-white rounded-lg shadow-lg border overflow-hidden z-50">
+    {user ? (
+      <>
+        <Link
+          to="/profile"
+          onClick={() => {
+            setProfileOpen(false);
+          }}
+          className="flex items-center gap-3 w-full rounded-md p-3 text-black hover:text-[#ed213a] hover:bg-[#f8a5ae]/50 transition-colors"
+        >
+          <FiUser size={22} />
+          <span className="text-xl font-medium">My Profile</span>
+        </Link>
 
-      <Link
-        to="/login"
-        className="block px-4 py-3 hover:text-[#ed213a] hover:bg-[#f8a5ae]/50"
-        onClick={() => setProfileOpen(false)}
-      >
-        Login
-      </Link>
-    </div>
-  )}
+        <button
+          onClick={() => {
+            handleLogout();
+            setProfileOpen(false);
+          }}
+          className="flex items-center gap-3 w-full rounded-md p-3 text-black hover:text-[#ed213a] hover:bg-[#f8a5ae]/50 transition-colors"
+        >
+          <FiUser size={22} />
+          <span className="text-xl font-medium">Logout</span>
+        </button>
+      </>
+    ) : (
+      <>
+        <Link
+          to="/register"
+          onClick={() => {
+            setProfileOpen(false);
+          }}
+          className="flex items-center gap-3 w-full rounded-md p-3 text-black hover:text-[#ed213a] hover:bg-[#f8a5ae]/50 transition-colors"
+        >
+          <FiUser size={22} />
+          <span className="text-xl font-medium">Register</span>
+        </Link>
+
+        <Link
+          to="/login"
+          onClick={() => {
+            setProfileOpen(false);
+          }}
+          className="flex items-center gap-3 w-full rounded-md p-3 text-black hover:text-[#ed213a] hover:bg-[#f8a5ae]/50 transition-colors"
+        >
+          <FiUser size={22} />
+          <span className="text-xl font-medium">Login</span>
+        </Link>
+      </>
+    )}
+  </div>
+)}
          </div>
 
           <div
@@ -145,14 +195,49 @@ const NavBar = () => {
       </a>
     ))}
 
+    {user ? (
+  <>
+    <Link
+      to="/profile"
+      onClick={() => setMenuOpen(false)}
+      className="flex items-center gap-3 w-full rounded-md p-3 text-black hover:text-[#ed213a] hover:bg-[#f8a5ae]/50 transition-colors"
+    >
+      <FiUser size={22} />
+      <span className="text-xl font-medium">My Profile</span>
+    </Link>
+
+    <button
+      onClick={() => {
+        handleLogout();
+        setMenuOpen(false);
+      }}
+      className="flex items-center gap-3 w-full rounded-md p-3 text-black hover:text-[#ed213a] hover:bg-[#f8a5ae]/50 transition-colors"
+    >
+      <FiUser size={22} />
+      <span className="text-xl font-medium">Logout</span>
+    </button>
+  </>
+) : (
+  <>
     <Link
       to="/register"
       onClick={() => setMenuOpen(false)}
       className="flex items-center gap-3 w-full rounded-md p-3 text-black hover:text-[#ed213a] hover:bg-[#f8a5ae]/50 transition-colors"
     >
       <FiUser size={22} />
-      <span className="text-xl font-medium">Profile</span>
+      <span className="text-xl font-medium">Register</span>
     </Link>
+
+    <Link
+      to="/login"
+      onClick={() => setMenuOpen(false)}
+      className="flex items-center gap-3 w-full rounded-md p-3 text-black hover:text-[#ed213a] hover:bg-[#f8a5ae]/50 transition-colors"
+    >
+      <FiUser size={22} />
+      <span className="text-xl font-medium">Login</span>
+    </Link>
+  </>
+)}
 
   </div>
 </div>
